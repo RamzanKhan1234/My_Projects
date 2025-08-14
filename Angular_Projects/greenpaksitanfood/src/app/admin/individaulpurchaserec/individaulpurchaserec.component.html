@@ -1,0 +1,44 @@
+<div *ngIf="loading">Loading...</div>
+this.partiesnmae
+<div *ngIf="errorMessage" class="text-danger">
+    {{ errorMessage }}
+</div>
+
+<div *ngIf="purchases.length > 0">
+    <table class="excel-table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Item</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Purchase Amount</th>
+                <th>Discount</th>
+                <th>Payable</th>
+                <th>Paid</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of purchases">
+                <td>{{ item.date }}</td>
+                <td>{{ item.item }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.price }}</td>
+                <td>{{ item.purchase_amount }}</td>
+                <td>{{ item.discount_amount }}</td>
+                <td>{{ item.payable_amount }}</td>
+                <td>{{ item.pay_amount }}</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="4"><strong>Total</strong></td>
+                <td>{{ totalPurchaseAmount }}</td>
+                <td>{{ totalDiscountAmount }}</td>
+                <td>{{ totalPayableAmount }}</td>
+                <td>{{ totalPaidAmount }}</td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+<router-outlet></router-outlet>

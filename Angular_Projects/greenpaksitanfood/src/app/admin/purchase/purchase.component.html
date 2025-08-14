@@ -1,0 +1,50 @@
+<div *ngIf="isLoading" class="loading">Loading...</div>
+
+<div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+<div *ngIf="!isLoading && purchaseSummaries.length > 0" class="table-container">
+    <table class="excel-style-table">
+        <thead>
+            <tr>
+                <th>User ID</th>
+                <th>Parties Name</th>
+                <th>Total Purchase</th>
+                <th>Total Discount</th>
+                <th>Payable</th>
+                <th class="clickable-header">Paid</th>
+                <th class="clickable-header">Final Balance</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let summary of purchaseSummaries">
+                <td class="clickable" (click)="goToDetails(summary.user_id, summary.parties_name, 'user_id')">
+                    {{ summary.user_id }}
+                </td>
+                <td class="clickable" (click)="goToDetails(summary.user_id, summary.parties_name, 'parties_name')">
+                    {{ summary.parties_name }}
+                </td>
+                <td>{{ summary.total_purchase_amount }}</td>
+                <td>{{ summary.total_discount_amount }}</td>
+                <td>{{ summary.total_payable_amount }}</td>
+                <td class="clickable" (click)="goToDetails(summary.user_id, summary.parties_name, 'pay_amount')">
+                    {{ summary.total_paid_amount }}
+                </td>
+                <td class="clickable" (click)="goToDetails(summary.user_id, summary.parties_name, 'final_balance')">
+                    {{ summary.final_balance }}
+                </td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="2"><strong>Total</strong></td>
+                <td>{{ totalPurchaseAmount }}</td>
+                <td>{{ totalDiscountAmount }}</td>
+                <td>{{ totalPayableAmount }}</td>
+                <td>{{ totalPaidAmount }}</td>
+                <td>{{ totalFinalBalance }}</td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+
+<router-outlet></router-outlet>

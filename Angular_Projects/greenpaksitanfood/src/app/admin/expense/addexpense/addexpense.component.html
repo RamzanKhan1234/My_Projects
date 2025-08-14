@@ -1,0 +1,41 @@
+<p>addexpense works!</p>
+
+<div class="container">
+    <h2>Add Expense</h2>
+
+    <form [formGroup]="expenseForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+            <label>Expense Date</label>
+            <input formControlName="expense_date" type="date" />
+        </div>
+
+        <div class="form-group">
+            <label>Title</label>
+            <input formControlName="title" type="text" placeholder="e.g. Office rent" />
+        </div>
+
+        <div class="form-group">
+            <label>Payment Method</label>
+            <input formControlName="payment_method" type="text" placeholder="e.g. Cash" />
+        </div>
+
+        <div class="form-group">
+            <label>Added By</label>
+            <input formControlName="added_by" type="text" placeholder="e.g. Admin" />
+        </div>
+
+        <div class="form-group">
+            <label>Amount</label>
+            <input formControlName="amount" type="number" placeholder="e.g. 5000" />
+        </div>
+
+        <button type="submit">Submit</button>
+        <div class="spinner" *ngIf="loading"></div>
+    </form>
+
+    <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+</div>
+<router-outlet></router-outlet>
+
+<router-outlet></router-outlet>

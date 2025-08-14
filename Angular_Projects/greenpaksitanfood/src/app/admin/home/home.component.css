@@ -1,0 +1,58 @@
+.main-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f9f9f9;
+}
+
+.main-container {
+    display: grid;
+    grid-template-columns: repeat(3, 250px);
+    gap: 20px;
+}
+
+.box {
+    width: 250px;
+    aspect-ratio: 1 / 1;
+    /* width and height are equal */
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.box:hover {
+    transform: translateY(-4px);
+}
+
+.add-company {
+    background-color: #4f46e5;
+}
+
+.total-companies {
+    background-color: #16a34a;
+}
+
+.purchasing {
+    background-color: #0ea5e9;
+}
+
+.expense {
+    background-color: #dc2626;
+}
+
+.total-employees {
+    background-color: #7c3aed;
+}
+
+.others {
+    background-color: #f59e0b;
+}

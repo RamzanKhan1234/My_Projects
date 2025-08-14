@@ -1,0 +1,42 @@
+<p>expense works!</p>
+<h2>Expense List</h2>
+
+
+
+<div class="search-add-wrapper">
+    <input type="text" [(ngModel)]="searchTerm" placeholder="Search by title or added by..." class="search-bar" />
+
+    <button class="btn btn-primary" (click)="gotoAddExpense()">
+        ➕ Add Expense
+    </button>
+</div>
+
+<div *ngIf="loading" class="spinner">Loading...</div>
+<div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+<table *ngIf="!loading && filteredExpenses.length > 0" class="table">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Expense Date</th>
+            <th>Title</th>
+            <th>Payment Method</th>
+            <th>Added By</th>
+            <th>Amount</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let expense of filteredExpenses; index as i">
+            <td>{{ i + 1 }}</td>
+            <td>{{ expense.expense_date || '-' }}</td>
+            <td>{{ expense.title || '-' }}</td>
+            <td>{{ expense.payment_method || '-' }}</td>
+            <td>{{ expense.added_by || '-' }}</td>
+            <td>{{ expense.amount | currency:'QAR' }}</td>
+        </tr>
+    </tbody>
+</table>
+
+<div *ngIf="!loading && filteredExpenses.length === 0" class="info">
+    No matching expenses found.
+</div>
+<router-outlet></router-outlet>
